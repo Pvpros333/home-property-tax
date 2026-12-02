@@ -3,653 +3,639 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
-<title>Sugar Mamas</title>
+<title>Home Property &amp; Tax Services Team</title>
+<meta name="description" content="Tax preparation, tax planning, credit restoration, property tax guidance and real estate services in Wappingers Falls, NY. Free initial consultation. Call (845) 891-5115.">
+<link rel="icon" type="image/png" href="images/logo-mark.png">
+<meta property="og:image" content="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Grand+Hotel&family=Jost:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: alternating ink-black and blush bands, like a black bakery box lined with pink tissue. Arched "display case" wells hold every treat. */
+/* Layout: split hero (headline + "house ledger" card) -> two-door services -> real sequence -> NY tax calendar -> about -> reviews -> contact band */
 :root{
-  --ink:#120c0f;
-  --ink-2:#1e1418;
-  --pink:#f58fa8;
-  --hot:#e83e7a;
-  --blush:#fde4ec;
-  --cream:#fff7fa;
-  --muted:#7a5d67;
-  --line:rgba(18,12,15,.12);
-  --line-dark:rgba(253,228,236,.16);
-  --script:'Grand Hotel','Brush Script MT',cursive;
-  --display:'Bodoni Moda','Didot','Bodoni 72',Georgia,serif;
-  --body:'Jost','Century Gothic','Avenir Next',system-ui,sans-serif;
-  color-scheme:light;
+  --ink:#0d1b2a;          /* deep navy */
+  --ink-2:#16293f;
+  --emerald:#0b8a46;      /* money / growth */
+  --emerald-hi:#16b05c;
+  --gold:#f2b632;         /* the pop */
+  --paper:#f5f8f6;        /* green-biased off-white */
+  --surface:#ffffff;
+  --fg:#0d1b2a;
+  --muted:#4d5f6e;
+  --line:#dbe4df;
+  --on-dark:#eef4f0;
+  --on-dark-muted:#a9bccb;
+  --shadow:0 18px 40px -18px rgba(13,27,42,.35);
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:18px;
+  --wrap:1160px;
 }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0a1520; --surface:#122233; --fg:#e8f0ec; --muted:#9fb2c0; --line:#22384c;
+    --emerald:#17a858; --emerald-hi:#38d17b; --shadow:0 18px 40px -18px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0a1520; --surface:#122233; --fg:#e8f0ec; --muted:#9fb2c0; --line:#22384c;
+  --emerald:#17a858; --emerald-hi:#38d17b; --shadow:0 18px 40px -18px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--fg);font:400 16px/1.65 var(--body);-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
-.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
-h2{font-size:clamp(2.2rem,4.6vw,3.8rem)}
-h2 em,h1 em{font-style:italic;color:var(--hot)}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
 p{margin:0}
-.eyebrow{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--hot)}
-.script{font-family:var(--script);font-weight:400;letter-spacing:0}
-button{font:inherit;cursor:pointer;color:inherit}
-:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:6px}
-.btn{display:inline-flex;align-items:center;gap:.6em;border:0;border-radius:999px;padding:.95em 1.6em;font-weight:500;letter-spacing:.04em;text-decoration:none;transition:transform .25s ease,background .25s ease,color .25s ease,box-shadow .25s}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font:600 .78rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--emerald)}
+.section{padding-block:clamp(64px,9vw,112px)}
+.section-head{display:grid;gap:14px;max-width:640px;margin-bottom:44px}
+.section-head h2{font-size:clamp(2rem,4.4vw,3.1rem)}
+.section-head p{color:var(--muted);font-size:1.08rem}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font:600 1rem/1 var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
-.btn-pink{background:var(--pink);color:var(--ink);box-shadow:0 10px 30px -10px rgba(245,143,168,.7)}
-.btn-pink:hover{background:var(--hot);color:#fff}
-.btn-ghost{background:transparent;color:var(--blush);box-shadow:inset 0 0 0 1.5px var(--line-dark)}
-.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--pink);color:var(--pink)}
-.btn-ink{background:var(--ink);color:var(--blush)}
-.btn-ink:hover{background:var(--hot);color:#fff}
+.btn-gold{background:var(--gold);color:#0d1b2a;box-shadow:0 10px 24px -10px rgba(242,182,50,.8)}
+.btn-gold:hover{box-shadow:0 16px 30px -10px rgba(242,182,50,.9)}
+.btn-ghost{border-color:rgba(238,244,240,.35);color:var(--on-dark)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn svg{width:18px;height:18px;flex:none}
 
-/* ---------- nav ---------- */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(18,12,15,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-dark)}
-.nav .wrap{display:flex;align-items:center;gap:24px;height:72px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--blush)}
-.brand svg{width:46px;height:46px;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
-.brand:hover svg{transform:rotate(-12deg) scale(1.06)}
-.brand .script{font-size:1.9rem;line-height:1;white-space:nowrap}
-@media (max-width:420px){.brand .script{font-size:1.55rem}.brand svg{width:40px;height:40px}}
-.nav-links{display:flex;gap:28px;margin-left:auto}
-.nav-links a{color:var(--blush);text-decoration:none;font-size:.88rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8;position:relative}
-.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--pink);transform:scaleX(0);transition:transform .3s}
-.nav-links a:hover{opacity:1}.nav-links a:hover::after{transform:scaleX(1)}
-.box-btn{position:relative;background:var(--pink);color:var(--ink);border:0;border-radius:999px;padding:.6em 1.15em;font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:.5em}
-.box-btn svg{width:18px;height:18px}
-.box-count{background:var(--ink);color:var(--pink);border-radius:999px;min-width:1.5em;height:1.5em;display:grid;place-items:center;font-size:.75rem;padding:0 .4em}
-.box-btn.bump{animation:bump .5s}
-@keyframes bump{30%{transform:scale(1.15) rotate(-4deg)}60%{transform:scale(.95) rotate(2deg)}}
-@media (max-width:820px){.nav-links{display:none}.box-btn{margin-left:auto}}
+/* Nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(13,27,42,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--on-dark);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.brand-mark{width:50px;height:50px;flex:none;border-radius:14px;background:#fff;display:grid;place-items:center;padding:5px;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
+.brand-mark img{display:block;width:100%;height:auto}
+.brand-name{font:700 1.02rem/1.1 var(--display);letter-spacing:-.01em}
+.brand-name small{display:block;font:500 .7rem/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-muted)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--on-dark-muted);transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav .btn{padding:11px 18px;font-size:.92rem}
+.menu-btn{display:none;background:none;border:0;color:var(--on-dark);padding:8px;cursor:pointer}
+.menu-btn svg{width:26px;height:26px}
+@media (max-width:900px){
+  .nav-links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--ink);padding:8px max(20px,env(safe-area-inset-right,0px)) 18px max(20px,env(safe-area-inset-left,0px));border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:1.05rem}
+  .menu-btn{display:block}
+  .nav .call-desk{display:none}
+}
 
-/* ---------- hero ---------- */
-.hero{position:relative;background:var(--ink);color:var(--blush);overflow:hidden}
-#sprinkles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:72px 96px}
-.hero h1{font-size:clamp(2.8rem,6.4vw,5.6rem);color:#fff}
-.hero h1 em{color:var(--pink)}
-.hero-copy{display:flex;flex-direction:column;gap:26px;min-width:0}
-.hero-copy p.lead{max-width:34em;font-size:1.12rem;color:rgba(253,228,236,.78);font-weight:300}
+/* Hero */
+.hero{position:relative;overflow:hidden;background:var(--ink);color:var(--on-dark)}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(22,176,92,.35),transparent 65%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto auto -260px -200px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(242,182,50,.18),transparent 65%);animation:drift 18s ease-in-out infinite alternate-reverse;pointer-events:none}
+@keyframes drift{to{transform:translate(-60px,50px) scale(1.08)}}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-block:clamp(56px,8vw,104px)}
+.hero-copy{display:grid;gap:26px;min-width:0}
+.rating-pill{display:inline-flex;align-items:center;gap:10px;justify-self:start;padding:8px 14px 8px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:.9rem;color:var(--on-dark)}
+.stars{color:var(--gold);letter-spacing:2px;font-size:1rem}
+.hero h1{font-size:clamp(2.7rem,6.6vw,5rem);font-weight:800}
+.hero h1 .hl{color:var(--gold)}
+.hero h1 .hl-2{background:linear-gradient(90deg,var(--emerald-hi),#8fe8b3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-lede{font-size:clamp(1.05rem,1.6vw,1.22rem);color:var(--on-dark-muted);max-width:34em}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(253,228,236,.6)}
-.hero-meta span::before{content:"✦";color:var(--pink);margin-right:.6em}
-.badge{position:relative;width:min(100%,460px);aspect-ratio:1;justify-self:center;max-width:100%}
-.badge .ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 28s linear infinite}
-.badge .ring text{font-family:var(--body);font-size:15.5px;letter-spacing:5px;font-weight:500;fill:var(--pink)}
-.badge .logo{position:absolute;inset:11%;width:78%;height:78%;filter:drop-shadow(0 30px 50px rgba(245,143,168,.28));animation:float 6s ease-in-out infinite;transition:transform .3s}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes float{50%{translate:0 -12px}}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:48px 72px}.badge{width:min(100%,340px);order:-1}}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.92rem;color:var(--on-dark-muted)}
+.hero-meta span{display:inline-flex;align-items:center;gap:8px}
+.hero-meta svg{width:16px;height:16px;color:var(--emerald-hi);flex:none}
 
-/* ---------- marquee ---------- */
-.marquee{background:var(--pink);color:var(--ink);overflow:hidden;border-block:2px solid var(--ink)}
-.marquee-track{display:flex;width:max-content;animation:marq 34s linear infinite}
-.marquee span{font-family:var(--display);font-style:italic;font-size:1.6rem;padding:14px 28px;white-space:nowrap}
-.marquee span::after{content:"✦";font-style:normal;font-size:1rem;margin-left:56px;vertical-align:middle}
-@keyframes marq{to{transform:translateX(-50%)}}
+.ledger{position:relative;min-width:0}
+.ledger-card{background:linear-gradient(160deg,#18304a,#10233a);border:1px solid rgba(255,255,255,.1);border-radius:26px;padding:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.ledger-card svg{display:block;width:100%;height:auto}
+.float{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:var(--surface);color:var(--fg);box-shadow:var(--shadow);font-size:.86rem;line-height:1.3;animation:bob 6s ease-in-out infinite}
+.float b{display:block;font:700 1rem/1.2 var(--display)}
+.float .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.float .ic svg{width:18px;height:18px}
+.float-1{top:-18px;left:-26px}
+.float-1 .ic{background:rgba(11,138,70,.14);color:var(--emerald)}
+.float-2{bottom:-20px;right:-14px;animation-delay:-3s}
+.float-2 .ic{background:rgba(242,182,50,.22);color:#a87405}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.bar{transform-origin:bottom;transform-box:fill-box;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleY(.15)}}
 
-/* ---------- sections ---------- */
-section{scroll-margin-top:80px}
-.sec{padding-block:110px}
-.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;margin-bottom:48px}
-.sec-head .t{display:flex;flex-direction:column;gap:14px;max-width:640px}
-.sec-head p.sub{color:var(--muted);max-width:36em}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:56px}
+  .ledger{max-width:460px;width:100%;justify-self:center}
+  .float-1{left:-6px}.float-2{right:-6px}
+}
 
-/* menu */
-.tabs{display:flex;gap:6px;background:#fff;padding:6px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);flex-wrap:wrap}
-.tab{border:0;background:transparent;padding:.6em 1.2em;border-radius:999px;font-size:.9rem;letter-spacing:.06em;color:var(--muted);transition:background .25s,color .25s}
-.tab[aria-selected="true"]{background:var(--ink);color:var(--blush)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px}
-.item{--rx:0deg;--ry:0deg;display:flex;flex-direction:column;background:#fff;border-radius:28px;padding:14px 14px 22px;box-shadow:0 1px 0 var(--line),0 24px 50px -32px rgba(120,30,60,.35);transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .2s ease-out,box-shadow .3s;animation:rise .55s both}
-.item:hover{box-shadow:0 1px 0 var(--line),0 34px 60px -30px rgba(232,62,122,.45)}
-@keyframes rise{from{transform:translateY(14px)}}
-.well{position:relative;aspect-ratio:1/1;border-radius:999px 999px 18px 18px;background:radial-gradient(circle at 50% 70%,#fff 0,var(--blush) 70%);display:grid;place-items:center;overflow:hidden}
-.well svg{width:78%;height:78%;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
-.item:hover .well svg{transform:translateY(-6px) scale(1.04) rotate(-2deg)}
-.tag{position:absolute;bottom:14px;left:14px;background:var(--ink);color:var(--pink);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;padding:.35em .8em;border-radius:999px}
-.item-body{display:flex;flex-direction:column;gap:8px;padding:18px 8px 0;flex:1}
-.item h3{font-size:1.45rem}
-.item p{color:var(--muted);font-size:.95rem;line-height:1.5;flex:1}
-.item-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
-.price{font-family:var(--display);font-size:1.35rem;font-variant-numeric:tabular-nums}
-.price small{font-family:var(--body);font-size:.78rem;color:var(--muted);letter-spacing:.04em}
-.add{border:0;background:var(--ink);color:var(--blush);border-radius:999px;padding:.55em 1.1em;font-size:.86rem;font-weight:500;transition:background .2s,transform .2s}
-.add:hover{background:var(--hot);color:#fff}
-.add:active{transform:scale(.94)}
+/* Trust strip */
+.trust{background:var(--surface);border-bottom:1px solid var(--line)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.trust-item{padding:26px 20px;display:grid;gap:4px;border-left:1px solid var(--line)}
+.trust-item:first-child{border-left:0}
+.trust-item b{font:800 clamp(1.6rem,3vw,2.1rem)/1 var(--display);color:var(--fg);font-variant-numeric:tabular-nums}
+.trust-item b em{font-style:normal;color:var(--emerald)}
+.trust-item span{color:var(--muted);font-size:.92rem}
+@media (max-width:760px){
+  .trust .wrap{grid-template-columns:1fr 1fr}
+  .trust-item:nth-child(3){border-left:0}
+  .trust-item:nth-child(n+3){border-top:1px solid var(--line)}
+}
 
-/* builder */
-.dark{background:var(--ink);color:var(--blush)}
-.dark .sec-head p.sub{color:rgba(253,228,236,.65)}
-.dark h2{color:#fff}
-.dark h2 em{color:var(--pink)}
-.studio{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.stage{position:sticky;top:100px;aspect-ratio:1;max-width:100%;border-radius:999px 999px 36px 36px;background:radial-gradient(circle at 50% 75%,#3a2029 0,var(--ink-2) 62%);box-shadow:inset 0 0 0 1px var(--line-dark);display:grid;place-items:center;overflow:hidden}
-.stage::after{content:"";position:absolute;left:12%;right:12%;bottom:12%;height:12%;border-radius:50%;background:radial-gradient(rgba(245,143,168,.28),transparent 70%)}
-.stage svg{width:72%;height:72%;position:relative;z-index:1}
-.stage .label{position:absolute;top:9%;left:0;right:0;text-align:center;font-family:var(--script);font-size:clamp(1.6rem,3vw,2.3rem);color:var(--pink);z-index:2;padding-inline:14%}
-.frost.pop{animation:pop .55s cubic-bezier(.3,1.7,.5,1)}
-.top.pop{animation:drop .6s cubic-bezier(.3,1.5,.5,1)}
-@keyframes pop{0%{transform:scale(.85) translateY(10px)}}
-@keyframes drop{0%{transform:translateY(-40px)}}
-.frost,.top{transform-origin:100px 120px;transform-box:view-box}
-.controls{display:flex;flex-direction:column;gap:30px;min-width:0}
-.ctrl h3{font-family:var(--body);font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:rgba(253,228,236,.6);margin-bottom:12px;display:flex;justify-content:space-between;gap:10px}
-.ctrl h3 b{font-weight:500;color:var(--pink);letter-spacing:.08em;text-transform:none;font-family:var(--display);font-style:italic;font-size:1.05rem}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{display:flex;align-items:center;gap:.6em;border:0;border-radius:999px;padding:.55em 1.05em .55em .6em;background:rgba(253,228,236,.06);box-shadow:inset 0 0 0 1px var(--line-dark);color:var(--blush);font-size:.92rem;transition:background .2s,box-shadow .2s,transform .2s}
-.chip:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px var(--pink)}
-.chip[aria-pressed="true"]{background:var(--pink);color:var(--ink);box-shadow:none}
-.sw{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
-.light .chip{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.light .chip[aria-pressed="true"]{background:var(--ink);color:var(--blush)}
-.light .chip:hover{box-shadow:inset 0 0 0 1px var(--hot)}
-.light .ctrl h3{color:var(--muted)}
-.light .ctrl h3 b{color:var(--hot)}
-.light .sw{box-shadow:inset 0 0 0 1.5px rgba(18,12,15,.18)}
-.summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding-top:26px;border-top:1px solid var(--line-dark)}
-.light .summary{border-top-color:var(--line)}
-.summary .total{font-family:var(--display);font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}
-.summary .total small{display:block;font-family:var(--body);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:inherit;opacity:.6;margin-bottom:8px}
-@media (max-width:900px){.studio{grid-template-columns:1fr}.stage{position:relative;top:0;width:min(100%,440px);justify-self:center}}
+/* Services: two doors */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.door{position:relative;overflow:hidden;border-radius:28px;padding:clamp(28px,4vw,44px);color:var(--on-dark);display:grid;gap:22px;align-content:start;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.door:hover{transform:translateY(-6px);box-shadow:0 30px 60px -28px rgba(13,27,42,.6)}
+.door-tax{background:linear-gradient(155deg,var(--ink-2),var(--ink))}
+.door-home{background:linear-gradient(155deg,#0e9a52,#06602e)}
+.door::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:40px solid rgba(255,255,255,.05);pointer-events:none}
+.door-top{display:flex;align-items:center;gap:14px}
+.door-icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.1);flex:none}
+.door-icon svg{width:28px;height:28px;color:var(--gold)}
+.door .tag{font:600 .74rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:rgba(238,244,240,.7)}
+.door h3{font-size:clamp(1.7rem,3vw,2.3rem)}
+.door p{color:rgba(238,244,240,.82)}
+.door ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.door li{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start}
+.door li svg{width:22px;height:22px;color:var(--gold);margin-top:1px}
+.door li b{display:block;font-weight:600}
+.door li span{font-size:.92rem;color:rgba(238,244,240,.72)}
+.door .btn{justify-self:start;margin-top:6px}
+@media (max-width:860px){.doors{grid-template-columns:1fr}}
 
-/* cakes */
-.light{background:var(--blush)}
-.cake-stage{background:radial-gradient(circle at 50% 80%,#fff 0,#fbd0dd 75%);box-shadow:inset 0 0 0 1px rgba(232,62,122,.18)}
-.cake-stage::after{background:radial-gradient(rgba(18,12,15,.12),transparent 70%)}
-.cake-stage svg{width:84%;height:84%}
-.field{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:6px 6px 6px 20px;box-shadow:inset 0 0 0 1px var(--line);max-width:420px}
-.field:focus-within{box-shadow:inset 0 0 0 1.5px var(--hot)}
-.field input{border:0;outline:0;background:transparent;font:inherit;font-family:var(--script);font-size:1.5rem;color:var(--ink);flex:1;min-width:0;padding:4px 0}
-.field span{font-size:.75rem;color:var(--muted);padding-right:14px;font-variant-numeric:tabular-nums}
-
-/* how */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
-.step{position:relative;padding:34px 28px 30px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:10px}
-.step .n{font-family:var(--script);font-size:3.2rem;line-height:1;color:var(--pink)}
-.step h3{font-size:1.5rem}
+/* Process */
+.process{background:var(--surface);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:step}
+.step{position:relative;display:grid;gap:12px;padding-top:28px;border-top:3px solid var(--line)}
+.step::before{counter-increment:step;content:"Step " counter(step);font:600 .76rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--emerald)}
+.step::after{content:"";position:absolute;top:-3px;left:0;height:3px;width:56px;background:var(--gold)}
+.step h3{font-size:1.45rem}
 .step p{color:var(--muted)}
-@media (max-width:820px){.steps{grid-template-columns:1fr}}
-.ig-card{margin-top:40px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:var(--ink);color:var(--blush);border-radius:32px;padding:30px 34px}
-.ig-card svg.lg{width:96px;height:96px}
-.ig-card h3{font-size:1.9rem;color:#fff}
-.ig-card p{color:rgba(253,228,236,.7)}
-@media (max-width:760px){.ig-card{grid-template-columns:1fr;text-align:center;justify-items:center}}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
 
-/* footer */
-footer{background:var(--ink);color:rgba(253,228,236,.7);padding-block:80px 40px;border-top:2px solid var(--pink)}
-footer .wrap{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
-footer svg.lg{width:150px;height:150px}
-footer .script{font-size:2.6rem;color:var(--pink);line-height:1}
-footer a{color:var(--pink)}
-footer .fine{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+/* Tax calendar */
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.date{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:10px;align-content:start;transition:border-color .25s,transform .25s}
+.date:hover{border-color:var(--emerald);transform:translateY(-3px)}
+.date .d{display:flex;align-items:baseline;gap:8px}
+.date .d b{font:800 2.1rem/1 var(--display);font-variant-numeric:tabular-nums}
+.date .d span{font:600 .8rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--emerald)}
+.date p{font-size:.92rem;color:var(--muted)}
+.date strong{display:block;color:var(--fg);font-size:.98rem;margin-bottom:2px}
+.date.local{background:var(--ink);border-color:var(--ink);color:var(--on-dark)}
+.date.local .d span{color:var(--gold)}
+.date.local p{color:var(--on-dark-muted)}
+.date.local strong{color:var(--on-dark)}
+.cal-note{margin-top:18px;font-size:.85rem;color:var(--muted)}
+@media (max-width:980px){.cal{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.cal{grid-template-columns:1fr 1fr}}
+@media (max-width:400px){.cal{grid-template-columns:1fr}}
 
-/* drawer */
-.scrim{position:fixed;inset:0;background:rgba(18,12,15,.5);z-index:70;opacity:0;pointer-events:none;transition:opacity .3s}
-.scrim.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:80;background:var(--cream);transform:translateX(105%);visibility:hidden;transition:transform .45s cubic-bezier(.7,0,.2,1),visibility 0s .45s;display:flex;flex-direction:column;padding:calc(22px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) 24px;box-shadow:-30px 0 80px -30px rgba(18,12,15,.5)}
-.drawer.open{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.7,0,.2,1),visibility 0s}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.drawer-head h2{font-size:2rem}
-.x{border:0;background:var(--blush);width:40px;height:40px;border-radius:50%;font-size:1.2rem}
-.drawer-body{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding-block:18px}
-.line{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center}
-.line .th{width:54px;height:54px;border-radius:16px;background:var(--blush);display:grid;place-items:center}
-.line .th svg{width:44px;height:44px}
-.line b{font-weight:500;display:block;line-height:1.3}
-.line small{color:var(--muted);font-size:.8rem;display:block;line-height:1.35}
-.qty{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
-.qty button{border:0;width:28px;height:28px;border-radius:50%;background:var(--blush)}
-.qty button:hover{background:var(--pink)}
-.empty{text-align:center;color:var(--muted);padding:40px 10px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.empty svg{width:120px;height:120px}
-.form{display:grid;gap:10px}
-.form label{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.form input,.form textarea{width:100%;font:inherit;font-size:.95rem;border:0;border-radius:14px;padding:.75em 1em;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
-.form input:focus,.form textarea:focus{outline:0;box-shadow:inset 0 0 0 1.5px var(--hot)}
-.form textarea{resize:vertical;min-height:70px}
-.drawer-foot{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:12px}
-.est{display:flex;justify-content:space-between;align-items:baseline}
-.est span{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.est b{font-family:var(--display);font-size:1.9rem;font-weight:500;font-variant-numeric:tabular-nums}
-.note{font-size:.8rem;color:var(--muted);line-height:1.45}
-.msg{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;min-height:120px}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);background:var(--ink);color:var(--blush);padding:.8em 1.3em;border-radius:999px;z-index:90;transition:transform .4s cubic-bezier(.3,1.4,.5,1);display:flex;gap:.6em;align-items:center;font-size:.95rem;max-width:calc(100% - 32px)}
-.toast.show{transform:translate(-50%,0)}
-.toast i{color:var(--pink);font-style:normal}
+/* About */
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,80px);align-items:center}
+.portrait{position:relative;aspect-ratio:4/5;max-width:100%;border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;display:grid;place-items:center;padding:28px 28px 120px}
+.portrait-logo{position:relative;width:100%;height:auto}
+.portrait::before{content:"";position:absolute;inset:auto -30% -40% auto;width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(242,182,50,.35),transparent 65%)}
+.portrait .badge{position:absolute;left:18px;bottom:18px;right:18px;background:rgba(13,27,42,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--on-dark);border-radius:14px;padding:14px 16px;font-size:.9rem}
+.portrait .badge b{display:block;font:700 1.1rem/1.2 var(--display)}
+.about-copy{display:grid;gap:20px;min-width:0}
+.about-copy h2{font-size:clamp(2rem,4.4vw,3.1rem)}
+.about-copy p{color:var(--muted);font-size:1.06rem;max-width:36em}
+.creds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.cred{border-left:3px solid var(--gold);padding:4px 0 4px 14px}
+.cred b{display:block;font:800 1.6rem/1.1 var(--display)}
+.cred span{font-size:.88rem;color:var(--muted)}
+@media (max-width:860px){.about{grid-template-columns:1fr}.portrait{max-width:380px;width:100%}}
+@media (max-width:480px){.creds{grid-template-columns:1fr}}
+
+/* Reviews */
+.reviews{background:var(--ink);color:var(--on-dark);position:relative;overflow:hidden}
+.reviews .eyebrow{color:var(--gold)}
+.reviews .section-head p{color:var(--on-dark-muted)}
+.review-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:stretch}
+.quote{background:linear-gradient(155deg,#18304a,#10233a);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:clamp(28px,4vw,44px);display:grid;gap:20px;align-content:space-between}
+.quote blockquote{margin:0;font:700 clamp(1.5rem,3vw,2.2rem)/1.2 var(--display);letter-spacing:-.01em}
+.quote blockquote::before{content:"\201C";display:block;font-size:4rem;line-height:.6;color:var(--gold);margin-bottom:10px}
+.quote cite{font-style:normal;color:var(--on-dark-muted);font-size:.92rem}
+.score{border-radius:28px;padding:clamp(28px,4vw,44px);background:var(--gold);color:#0d1b2a;display:grid;gap:14px;align-content:start}
+.score b{font:800 clamp(4rem,9vw,6rem)/.9 var(--display);font-variant-numeric:tabular-nums}
+.score .stars{color:#0d1b2a;font-size:1.4rem}
+.score ul{margin:6px 0 0;padding-left:18px;display:grid;gap:6px;font-size:.95rem}
+.score a{font-weight:600}
+@media (max-width:860px){.review-grid{grid-template-columns:1fr}}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.info{display:grid;gap:14px}
+.info-row{display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.info-row .ic{width:48px;height:48px;border-radius:14px;background:rgba(11,138,70,.12);color:var(--emerald);display:grid;place-items:center}
+.info-row .ic svg{width:22px;height:22px}
+.info-row div{min-width:0}
+.info-row small{display:block;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.info-row .val{font-weight:600;font-size:1.02rem;overflow-wrap:anywhere;user-select:all}
+.info-row .val a{text-decoration:none}
+.info-row .val a:hover{color:var(--emerald)}
+.copy{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 12px;font:600 .8rem/1 var(--body);cursor:pointer}
+.copy:hover{border-color:var(--emerald);color:var(--emerald)}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:.95rem;font-variant-numeric:tabular-nums}
+.hours dt{color:var(--muted)}
+.hours dd{margin:0;font-weight:600}
+
+.form{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,36px);display:grid;gap:16px;box-shadow:var(--shadow)}
+.form h3{font-size:1.6rem}
+.form p.sub{color:var(--muted);font-size:.95rem}
+.field{display:grid;gap:6px}
+.field label{font-size:.86rem;font-weight:600}
+.field input,.field select,.field textarea{width:100%;font:inherit;color:var(--fg);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 4px rgba(11,138,70,.15)}
+.field textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form .btn{justify-content:center}
+.form-msg{font-size:.92rem;color:var(--emerald);font-weight:600}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.row2{grid-template-columns:1fr}.info-row{grid-template-columns:44px 1fr}.info-row .copy{grid-column:2;justify-self:start}}
+
+/* CTA band + footer */
+.cta-band{background:linear-gradient(110deg,var(--emerald),#06602e);color:var(--on-dark)}
+.cta-band .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding-block:48px}
+.cta-band h2{font-size:clamp(1.8rem,3.6vw,2.6rem);max-width:18em}
+footer{background:var(--ink);color:var(--on-dark-muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;padding-block:32px calc(32px + env(safe-area-inset-bottom,0px))}
+footer a{text-decoration:none;color:var(--on-dark)}
+footer a:hover{color:var(--gold)}
+.foot-links{display:flex;flex-wrap:wrap;gap:20px}
+.foot-logo{justify-self:start;background:#fff;border-radius:14px;padding:10px 14px;margin-bottom:8px}
+.foot-logo img{display:block;width:170px;height:auto}
+
+/* Reveal (content stays visible at rest; only a gentle lift) */
+.reveal{transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.reveal.pending{transform:translateY(26px);opacity:.35}
 
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal.pending{transform:none;opacity:1}
 }
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".18"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m7.5 12.5 3 3 6-6.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m10.7 12.3 9.3-9.3M16 7l3 3M18 5l2 2"/></symbol>
+  </defs>
+</svg>
+
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Sugar Mamas home"><span data-logo="nav"></span><span class="script">Sugar Mamas</span></a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#menu">Menu</a><a href="#build">Build a dozen</a><a href="#cakes">Custom cakes</a><a href="#order">How to order</a>
+    <a class="brand" href="#top" aria-label="Home Property and Tax Services Team, back to top">
+      <span class="brand-mark"><img src="images/logo-mark.png" alt="" width="256" height="226"></span>
+      <span class="brand-name">Home Property &amp; Tax<small>Services Team</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#calendar">Tax dates</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <button class="box-btn" id="openBox" aria-label="Open your treat box">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v11H3z"/><path d="M2 5h20v4H2z"/><path d="M12 5v15"/><path d="M12 5c-2-3-6-3-6 0M12 5c2-3 6-3 6 0"/></svg>
-      Box <span class="box-count" id="boxCount">0</span>
-    </button>
+    <div style="display:flex;align-items:center;gap:6px">
+      <a class="btn btn-gold call-desk" href="tel:+18458915115"><svg><use href="#i-phone"/></svg>(845) 891-5115</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
-<section class="hero" id="top">
-  <canvas id="sprinkles" aria-hidden="true"></canvas>
+<main id="top">
+
+<section class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <span class="eyebrow">Poughkeepsie, NY &nbsp;·&nbsp; Baked to order</span>
-      <h1>Little luxuries,<br><em>baked to order.</em></h1>
-      <p class="lead">Cupcakes piled high with buttercream, custom cakes for the big days, and sweet treats made by hand for every occasion. Pick your favorites, build your own dozen, and send us your order.</p>
+      <span class="rating-pill"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 on Google · 24 reviews</span>
+      <h1>Your <span class="hl">home</span>.<br>Your <span class="hl-2">money</span>.<br>One trusted team.</h1>
+      <p class="hero-lede">Tax preparation, credit restoration and real estate in Wappingers Falls, NY. Sheronica Outlaw and her team keep your finances and your property working for you, all in one place.</p>
       <div class="hero-ctas">
-        <a class="btn btn-pink" href="#build">Build your dozen</a>
-        <a class="btn btn-ghost" href="#menu">See the menu</a>
+        <a class="btn btn-gold" href="#contact">Book a free consultation <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="tel:+18458915115"><svg><use href="#i-phone"/></svg>Call (845) 891-5115</a>
       </div>
-      <div class="hero-meta"><span>Cupcakes</span><span>Custom cakes</span><span>Sweet treats</span></div>
+      <div class="hero-meta">
+        <span><svg><use href="#i-check"/></svg>Free initial consultation</span>
+        <span><svg><use href="#i-check"/></svg>Drop-off service</span>
+        <span><svg><use href="#i-check"/></svg>Clients across the U.S.</span>
+      </div>
     </div>
-    <div class="badge" id="badge">
-      <svg class="ring" viewBox="0 0 500 500" aria-hidden="true">
-        <defs><path id="ringPath" d="M250 250 m-226 0 a226 226 0 1 1 452 0 a226 226 0 1 1 -452 0"/></defs>
-        <text><textPath href="#ringPath" startOffset="0">SPECIAL DESSERTS ✦ YUMMY BITES ✦ DM TO ORDER ✦ POUGHKEEPSIE, NY ✦ SWEET TREATS ✦ </textPath></text>
-      </svg>
-      <span data-logo="hero"></span>
+
+    <div class="ledger" aria-hidden="true">
+      <div class="ledger-card">
+        <svg viewBox="0 0 400 320">
+          <defs>
+            <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38d17b"/><stop offset="1" stop-color="#0b8a46"/></linearGradient>
+            <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#f2b632"/></linearGradient>
+          </defs>
+          <g stroke="#ffffff" stroke-opacity=".07">
+            <line x1="40" y1="120" x2="360" y2="120"/><line x1="40" y1="170" x2="360" y2="170"/><line x1="40" y1="220" x2="360" y2="220"/><line x1="40" y1="270" x2="360" y2="270"/>
+          </g>
+          <path d="M30 140 200 28l170 112" fill="none" stroke="url(#gGold)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="300" y="52" width="26" height="52" rx="4" fill="#f2b632" opacity=".9"/>
+          <g>
+            <rect class="bar" x="70"  y="222" width="40" height="48"  rx="8" fill="url(#gBar)" opacity=".55" style="animation-delay:.1s"/>
+            <rect class="bar" x="130" y="196" width="40" height="74"  rx="8" fill="url(#gBar)" opacity=".7"  style="animation-delay:.2s"/>
+            <rect class="bar" x="190" y="166" width="40" height="104" rx="8" fill="url(#gBar)" opacity=".85" style="animation-delay:.3s"/>
+            <rect class="bar" x="250" y="132" width="40" height="138" rx="8" fill="url(#gBar)" style="animation-delay:.4s"/>
+            <rect class="bar" x="310" y="150" width="40" height="120" rx="8" fill="#f2b632" style="animation-delay:.5s"/>
+          </g>
+          <line x1="40" y1="270" x2="360" y2="270" stroke="#ffffff" stroke-opacity=".3" stroke-width="2"/>
+          <g fill="#a9bccb" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle">
+            <text x="90" y="292">Q1</text><text x="150" y="292">Q2</text><text x="210" y="292">Q3</text><text x="270" y="292">Q4</text><text x="330" y="292" fill="#f2b632">Home</text>
+          </g>
+        </svg>
+      </div>
+      <div class="float float-1"><span class="ic"><svg><use href="#i-doc"/></svg></span><span><b>Return filed</b>Personal tax prep</span></div>
+      <div class="float float-2"><span class="ic"><svg><use href="#i-key"/></svg></span><span><b>Keys in hand</b>Buyer &amp; listing agent</span></div>
     </div>
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
-
-<section class="sec" id="menu">
+<section class="trust" aria-label="At a glance">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="t">
-        <span class="eyebrow">The display case</span>
-        <h2>Today’s <em>sweet</em> lineup</h2>
-        <p class="sub">Every order is made fresh for you. Tap <b>Add to box</b> on anything you love, then send the whole box to us in one message.</p>
-      </div>
-      <div class="tabs" role="tablist" aria-label="Menu category" id="tabs">
-        <button class="tab" role="tab" aria-selected="true" data-cat="all">All</button>
-        <button class="tab" role="tab" aria-selected="false" data-cat="cupcakes">Cupcakes</button>
-        <button class="tab" role="tab" aria-selected="false" data-cat="cakes">Cakes</button>
-        <button class="tab" role="tab" aria-selected="false" data-cat="treats">Treats</button>
-      </div>
-    </div>
-    <div class="grid" id="grid"></div>
+    <div class="trust-item"><b>5.0<em>★</em></b><span>Google rating, 24 reviews</span></div>
+    <div class="trust-item"><b>25<em>+</em></b><span>Years of sales experience</span></div>
+    <div class="trust-item"><b>$0</b><span>Initial consultation</span></div>
+    <div class="trust-item"><b>2<em>-in-1</em></b><span>Tax &amp; real estate, one team</span></div>
   </div>
 </section>
 
-<section class="sec dark" id="build">
+<section class="section" id="services">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="t">
-        <span class="eyebrow">The cupcake studio</span>
-        <h2>Build your <em>dream</em> dozen</h2>
-        <p class="sub">Choose the cake, the frosting, the finishing touch and the wrapper. Your cupcake updates as you go.</p>
-      </div>
+    <div class="section-head reveal">
+      <span class="eyebrow">What we do</span>
+      <h2>Two kinds of help. One team that knows both.</h2>
+      <p>Your taxes and your property affect each other. We look at the whole picture, so the advice on one side never works against the other.</p>
     </div>
-    <div class="studio">
-      <div class="stage" id="ccStage"><div class="label" id="ccName">Pink Velvet</div><div id="ccSvg"></div></div>
-      <div class="controls" id="ccControls"></div>
+    <div class="doors">
+      <article class="door door-tax reveal">
+        <div class="door-top">
+          <span class="door-icon"><svg><use href="#i-doc"/></svg></span>
+          <span class="tag">Tax, Credit &amp; Finance</span>
+        </div>
+        <h3>Taxes done right, with less stress.</h3>
+        <p>We sit down with you, go over your income and expenses, and prepare and file your return correctly.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg><div><b>Personal tax preparation</b><span>Forms prepared and submitted for you</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b>Tax planning</b><span>Advice to help you keep more next year</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b>Audit &amp; conflict resolution</b><span>Support when the IRS or state sends a letter</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b>Property tax assessment guidance</b><span>Help understanding and reviewing your assessment</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b>Credit restoration</b><span>Rebuild your credit and get ready to buy</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b>Drop-off service</b><span>Leave your documents, we handle the rest</span></div></li>
+        </ul>
+        <a class="btn btn-gold" href="#contact">Start my taxes <svg><use href="#i-arrow"/></svg></a>
+      </article>
+
+      <article class="door door-home reveal">
+        <div class="door-top">
+          <span class="door-icon"><svg><use href="#i-house"/></svg></span>
+          <span class="tag">Real Estate</span>
+        </div>
+        <h3>Buy, sell or rent with a guide who knows the numbers.</h3>
+        <p>A home is the biggest financial move most people make. We help you make it with a clear view of what it means for your money.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg><div><b>Listing agent</b><span>Sell your home with a plan and strong marketing</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b>Buyer agent</b><span>Find the right home and negotiate the right price</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b>Rentals</b><span>Help for renters and property owners</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b>REALTOR® with EXIT Realty Connections</b><span>Serving Wappingers Falls and the Hudson Valley</span></div></li>
+        </ul>
+        <a class="btn btn-gold" href="#contact">Talk about a move <svg><use href="#i-arrow"/></svg></a>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="sec light" id="cakes">
+<section class="section process" id="process">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="t">
-        <span class="eyebrow">Custom cakes</span>
-        <h2>Design a cake for <em>the big day</em></h2>
-        <p class="sub">Baby showers, birthdays, gender reveals and everything in between. Sketch your idea here and we’ll finish the details together.</p>
-      </div>
-    </div>
-    <div class="studio">
-      <div class="stage cake-stage" id="cakeSvg"></div>
-      <div class="controls" id="cakeControls"></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="order">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="t">
-        <span class="eyebrow">How ordering works</span>
-        <h2>From your box to <em>your table</em></h2>
-      </div>
+    <div class="section-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Simple from the first call.</h2>
     </div>
     <div class="steps">
-      <div class="step"><span class="n">1</span><h3>Fill your box</h3><p>Add menu favorites, a custom dozen or a cake design. Your box keeps a running estimate.</p></div>
-      <div class="step"><span class="n">2</span><h3>Send it in a DM</h3><p>Open your box and tap <b>Copy order</b>. Paste it into a message to us on Instagram.</p></div>
-      <div class="step"><span class="n">3</span><h3>We confirm the details</h3><p>We reply to confirm your price, date and pickup in Poughkeepsie. Then we start baking.</p></div>
-    </div>
-    <div class="ig-card">
-      <span data-logo="ig"></span>
-      <div><h3>@sugarmamas_creates</h3><p>Follow along for new flavors, fresh bakes and custom work.</p></div>
-      <a class="btn btn-pink" href="https://www.instagram.com/sugarmamas_creates/" target="_blank" rel="noopener">Visit Instagram</a>
+      <div class="step reveal"><h3>Free consultation</h3><p>Call, stop by, or send a message. We listen first and learn what you need, at no cost.</p></div>
+      <div class="step reveal"><h3>We do the work</h3><p>We prepare your return, build your plan, or start your home search. Drop off your papers if that is easier.</p></div>
+      <div class="step reveal"><h3>You see results</h3><p>A filed return, a clear plan, or keys in your hand. We stay in touch for next season too.</p></div>
     </div>
   </div>
 </section>
+
+<section class="section" id="calendar">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Dates to know</span>
+      <h2>The tax year at a glance.</h2>
+      <p>Key deadlines for individuals and homeowners in New York. Book early and never feel rushed.</p>
+    </div>
+    <div class="cal reveal">
+      <div class="date"><div class="d"><b>15</b><span>Jan</span></div><p><strong>Q4 estimated tax</strong>Last payment for the prior tax year.</p></div>
+      <div class="date"><div class="d"><b>15</b><span>Apr</span></div><p><strong>Tax Day</strong>Federal and NY returns due. Q1 estimate due.</p></div>
+      <div class="date local"><div class="d"><b>4th</b><span>Tue · May</span></div><p><strong>Grievance Day</strong>Most NY towns: last day to challenge your property assessment.</p></div>
+      <div class="date"><div class="d"><b>15</b><span>Jun · Sep</span></div><p><strong>Q2 &amp; Q3 estimates</strong>For self-employed and side income.</p></div>
+      <div class="date"><div class="d"><b>15</b><span>Oct</span></div><p><strong>Extension deadline</strong>Final day to file if you got an extension.</p></div>
+    </div>
+    <p class="cal-note">When a date falls on a weekend or holiday, it moves to the next business day. Grievance Day can differ by town, so ask us about yours.</p>
+  </div>
+</section>
+
+<section class="section process" id="about">
+  <div class="wrap about">
+    <div class="portrait reveal">
+      <img class="portrait-logo" src="images/logo.png" alt="Home Property &amp; Tax Service Team logo: a balance scale weighing a house and a dollar coin" width="900" height="593">
+      <div class="badge"><b>Sheronica Outlaw</b>Founder · Tax &amp; Real Estate Professional</div>
+    </div>
+    <div class="about-copy reveal">
+      <span class="eyebrow">Meet Sheronica</span>
+      <h2>Fulfilling dreams, one day at a time.</h2>
+      <p>Sheronica Outlaw founded Home Property &amp; Tax Services Team to help people build wealth through real estate, taxes and smart financial choices. She brings more than 25 years of sales experience and is a REALTOR® with EXIT Realty Connections, serving buyers, sellers and renters across the Hudson Valley.</p>
+      <p>She studied at Westchester Business Institute, is a member of the Women's Council of Realtors Dutchess County, and took 1st place as a speaker with Toastmasters. She is active in local community events and podcasting, too.</p>
+      <p>Her approach is humble, down to earth and diligent. Whether you are filing a return, repairing your credit, or buying your first home, she gives you clear answers in plain language and walks you through every step.</p>
+      <div class="creds">
+        <div class="cred"><b>25+ yrs</b><span>Sales experience</span></div>
+        <div class="cred"><b>REALTOR®</b><span>EXIT Realty Connections</span></div>
+        <div class="cred"><b>1st place</b><span>Toastmasters speaker</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Client reviews</span>
+      <h2>People leave happy, and they say so.</h2>
+      <p>Every Google review so far is five stars.</p>
+    </div>
+    <div class="review-grid">
+      <figure class="quote reveal" style="margin:0">
+        <blockquote>She also helped me get a great return and her price was absolutely reasonable.</blockquote>
+        <cite>Google review</cite>
+      </figure>
+      <div class="score reveal">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <b>5.0</b>
+        <span>Average from 24 Google reviews</span>
+        <ul>
+          <li>Clients point to her efficiency and attention to detail.</li>
+          <li>Many say the service went beyond what they expected.</li>
+        </ul>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Home+Property+%26+Tax+Services+Team+Wappingers+Falls+NY" target="_blank" rel="noopener">Read all reviews on Google →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Let's get started.</h2>
+      <p>Your first consultation is free. Call, email, or send a quick message and we will get back to you.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="info reveal">
+        <div class="info-row">
+          <span class="ic"><svg><use href="#i-phone"/></svg></span>
+          <div><small>Call</small><span class="val"><a href="tel:+18458915115">(845) 891-5115</a></span><br><span class="val" style="font-weight:500;font-size:.92rem"><a href="tel:+17186878133">(718) 687-8133</a></span></div>
+          <button class="copy" data-copy="(845) 891-5115" type="button">Copy</button>
+        </div>
+        <div class="info-row">
+          <span class="ic"><svg><use href="#i-mail"/></svg></span>
+          <div><small>Email</small><span class="val"><a href="mailto:info@taxeshomeproperties.com">info@taxeshomeproperties.com</a></span></div>
+          <button class="copy" data-copy="info@taxeshomeproperties.com" type="button">Copy</button>
+        </div>
+        <div class="info-row">
+          <span class="ic"><svg><use href="#i-pin"/></svg></span>
+          <div><small>Visit</small><span class="val">37 Reggie Dr<br>Wappingers Falls, NY 12590</span></div>
+          <a class="copy" style="text-decoration:none" href="https://www.google.com/maps/search/?api=1&amp;query=37+Reggie+Dr+Wappingers+Falls+NY+12590" target="_blank" rel="noopener">Map</a>
+        </div>
+        <div class="info-row" style="align-items:start">
+          <span class="ic"><svg><use href="#i-clock"/></svg></span>
+          <div><small>Hours</small>
+            <dl class="hours" style="margin:6px 0 0">
+              <dt>Mon – Sat</dt><dd>9:00 AM – 8:00 PM</dd>
+              <dt>Sunday</dt><dd>10:00 AM – 6:00 PM</dd>
+            </dl>
+            <span style="display:block;margin-top:6px;font-size:.84rem;color:var(--muted)">Hours can change in tax season. Please call ahead.</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="form reveal" id="contactForm" novalidate>
+        <h3>Request a free consultation</h3>
+        <p class="sub">Tell us a little about what you need.</p>
+        <div class="row2">
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-topic">I need help with</label>
+          <select id="f-topic" name="topic">
+            <option>Personal tax preparation</option>
+            <option>Tax planning</option>
+            <option>Audit or IRS / state letter</option>
+            <option>Property tax assessment</option>
+            <option>Credit restoration</option>
+            <option>Buying a home</option>
+            <option>Selling a home</option>
+            <option>Rentals</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Anything we should know before we call you?"></textarea></div>
+        <button class="btn btn-gold" type="submit">Send request <svg><use href="#i-arrow"/></svg></button>
+        <p class="form-msg" id="formMsg" role="status" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Tax season or moving season, we're ready when you are.</h2>
+    <a class="btn btn-gold" href="tel:+18458915115"><svg><use href="#i-phone"/></svg>Call (845) 891-5115</a>
+  </div>
+</section>
+
+</main>
 
 <footer>
   <div class="wrap">
-    <span data-logo="foot"></span>
-    <span class="script">Sweet treats, made with love</span>
-    <p>Poughkeepsie, NY &nbsp;·&nbsp; Orders by DM on Instagram <a href="https://www.instagram.com/sugarmamas_creates/" target="_blank" rel="noopener">@sugarmamas_creates</a></p>
-    <p class="fine">© <span id="yr">2026</span> Sugar Mamas · Special desserts &amp; yummy bites</p>
+    <div style="display:grid;gap:6px;min-width:0">
+      <span class="foot-logo"><img src="images/logo.png" alt="Home Property &amp; Tax Service Team" width="900" height="593"></span>
+      <span>© <span id="yr">2026</span> Home Property &amp; Tax Services Team · Wappingers Falls, NY</span>
+      <span style="font-size:.8rem">Sheronica Outlaw, Licensed Real Estate Salesperson, EXIT Realty Connections · NY License #10401379077</span>
+    </div>
+    <div class="foot-links">
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.instagram.com/sheronica9/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/sheronicao" target="_blank" rel="noopener">Facebook</a>
+    </div>
   </div>
 </footer>
 
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Your treat box" aria-hidden="true">
-  <div class="drawer-head"><h2>Your <em class="script" style="color:var(--hot);font-style:normal">box</em></h2><button class="x" id="closeBox" aria-label="Close box">✕</button></div>
-  <div class="drawer-body" id="boxBody"></div>
-  <div class="drawer-foot" id="boxFoot"></div>
-</aside>
-<div class="toast" id="toast" role="status" aria-live="polite"><i>♥</i><span id="toastText">Added</span></div>
-
 <script>
-(() => {
-const INK='#120c0f', PINK='#f58fa8', BLUSH='#fde4ec', HOT='#e83e7a';
-const IG_DM='https://ig.me/m/sugarmamas_creates';
+(function(){
+  var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
 
-/* ---------------- logo ---------------- */
-let lid=0;
-function logo(){
-  const id='lg'+(lid++);
-  const spr=[[80,46,20,PINK],[120,64,-30,'#fff'],[160,42,60,PINK],[200,58,10,'#fff'],[240,40,-50,PINK],[280,60,35,'#fff'],[320,48,-15,PINK],[140,76,80,PINK],[250,74,-70,'#fff'],[100,72,45,'#fff'],[300,76,15,PINK],[190,78,-20,PINK]]
-    .map(([x,y,r,c])=>`<rect x="${x-6.5}" y="${y-2.25}" width="13" height="4.5" rx="2.25" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`).join('');
-  let sc='M0 400 V318'; for(let i=0;i<10;i++) sc+=' a20 20 0 0 1 40 0'; sc+=' V400 Z';
-  return `<svg class="lg logo" viewBox="0 0 400 400" role="img" aria-label="Sugar Mamas logo">
-  <defs><clipPath id="${id}"><circle cx="200" cy="200" r="172"/></clipPath></defs>
-  <circle cx="200" cy="200" r="198" fill="${INK}"/>
-  <circle cx="200" cy="200" r="185" fill="none" stroke="${PINK}" stroke-width="3" stroke-dasharray="0.1 10" stroke-linecap="round"/>
-  <circle cx="200" cy="200" r="172" fill="${PINK}"/>
-  <g clip-path="url(#${id})">
-    <path fill="${INK}" d="M0 0 H400 V84 Q385 92 370 86 L338 86 L338 122 A8 8 0 0 1 322 122 L322 88 Q300 96 277 88 L277 104 A7 7 0 0 1 263 104 L263 88 Q245 80 224 88 L224 130 A9 9 0 0 1 206 130 L206 88 Q185 96 167 88 L167 100 A7 7 0 0 1 153 100 L153 88 Q130 80 113 88 L113 116 A8 8 0 0 1 97 116 L97 88 Q80 96 66 88 L66 94 A6 6 0 0 1 54 94 L54 88 Q30 80 0 86 Z"/>
-    ${spr}
-    <path fill="${BLUSH}" d="${sc}"/>
-    <g fill="${PINK}">${[60,100,140,260,300,340].map(x=>`<circle cx="${x}" cy="334" r="3.5"/>`).join('')}</g>
-  </g>
-  <text x="200" y="212" text-anchor="middle" font-family="'Grand Hotel','Brush Script MT',cursive" font-size="68" textLength="292" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="${INK}" stroke-width="9" stroke-linejoin="round" paint-order="stroke">Sugar Mamas</text>
-  <text x="200" y="252" text-anchor="middle" font-family="Jost,'Century Gothic',sans-serif" font-weight="600" font-size="15" letter-spacing="3.5" fill="${INK}">SPECIAL DESSERTS</text>
-  <text x="200" y="274" text-anchor="middle" font-family="Jost,'Century Gothic',sans-serif" font-weight="600" font-size="15" letter-spacing="3.5" fill="${INK}">&amp; YUMMY BITES!</text>
-  <g transform="translate(200 352)" fill="${INK}">
-    <path d="M0 0 C-10 -15 -32 -15 -32 0 C-32 15 -10 15 0 0Z M0 0 C10 -15 32 -15 32 0 C32 15 10 15 0 0Z"/>
-    <path d="M-3 3 L-13 24 L-5 21 Z M3 3 L13 24 L5 21 Z"/><circle r="7"/><circle r="3.5" fill="${PINK}"/>
-  </g></svg>`;
-}
-document.querySelectorAll('[data-logo]').forEach(el=>{ el.outerHTML = logo(); });
+  // Mobile menu
+  var btn=document.getElementById('menuBtn'), links=document.getElementById('navLinks');
+  btn.addEventListener('click',function(){
+    var open=links.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open); btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+  });
+  links.addEventListener('click',function(e){ if(e.target.tagName==='A'){links.classList.remove('open');btn.setAttribute('aria-expanded','false');} });
 
-/* ---------------- illustrations ---------------- */
-const SPOTS=[[78,100],[118,104],[96,84],[128,88],[70,86],[108,70],[88,66],[100,52],[60,104],[140,106],[118,76],[82,82],[134,100],[92,100]];
-const SPR_COL=[HOT,'#fff',INK,'#7fd0e6','#f6d26b'];
-function toppings(t){
-  if(t==='sprinkles') return SPOTS.map(([x,y],i)=>`<rect x="${x-5}" y="${y-1.75}" width="10" height="3.5" rx="1.75" fill="${SPR_COL[i%5]}" transform="rotate(${(i*47)%180} ${x} ${y})"/>`).join('');
-  if(t==='oreo') return SPOTS.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${2+(i%3)}" fill="#241a17"/>`).join('')+
-    `<g transform="translate(104 38) rotate(-18)"><rect x="-17" y="-8" width="34" height="16" rx="8" fill="#241a17"/><rect x="-16" y="-2.5" width="32" height="5" fill="#fff8f0"/></g>`;
-  if(t==='pearls') return SPOTS.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${3.2+(i%2)}" fill="#fff" stroke="rgba(0,0,0,.12)"/><circle cx="${x-1}" cy="${y-1.2}" r="1" fill="#fff" opacity=".9"/>`).join('');
-  if(t==='strawberry') return `<g transform="translate(100 32)"><path d="M0 24 C-24 6 -18 -10 -7 -8 C-3 -7 0 -4 0 -4 C0 -4 3 -7 7 -8 C18 -10 24 6 0 24Z" fill="#e0314f"/>${[[-8,2],[6,0],[0,9],[-4,15],[8,10],[-12,-2]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="1.2" ry="2" fill="#ffd57a"/>`).join('')}<path d="M-12 -8 L-3 -4 L0 -15 L3 -4 L12 -8 L5 -1 L-5 -1Z" fill="#4c9a4a"/></g>`;
-  if(t==='gold') return SPOTS.map(([x,y],i)=>`<path d="M${x} ${y} l${4+i%3} -3 l3 ${4+i%2} l-6 2z" fill="${i%2?'#d9b25c':'#f1d48a'}"/>`).join('');
-  return '';
-}
-function cupcake(o){
-  const {cake,frost,shade,top,liner}=o;
-  let pleats=''; for(let i=0;i<=7;i++){const xt=48+i*14.85, xb=62+i*10.85; pleats+=`<line x1="${xt.toFixed(1)}" y1="126" x2="${xb.toFixed(1)}" y2="204"/>`;}
-  const layers=[[112,64,18],[94,54,17],[77,42,15],[62,29,13],[50,17,10]];
-  let fr=''; layers.forEach(([cy,rx,ry])=>{fr+=`<ellipse cx="100" cy="${cy+5}" rx="${rx}" ry="${ry}" fill="${shade}"/><ellipse cx="100" cy="${cy}" rx="${rx}" ry="${ry}" fill="${frost}"/><path d="M${100-rx*.62} ${cy-ry*.35} Q${100-rx*.1} ${cy-ry*1.02} ${100+rx*.35} ${cy-ry*.62}" stroke="#fff" stroke-opacity=".38" stroke-width="3" fill="none" stroke-linecap="round"/>`;});
-  fr+=`<path d="M100 28 Q112 42 105 50 H95 Q88 42 100 28Z" fill="${frost}"/>`;
-  const pl = liner===INK?'rgba(255,255,255,.14)':'rgba(0,0,0,.16)';
-  return `<svg viewBox="0 0 200 220" aria-hidden="true">
-  <ellipse cx="100" cy="208" rx="52" ry="7" fill="rgba(0,0,0,.18)"/>
-  <path d="M44 122 H156 L141 205 H59 Z" fill="${liner}"/>
-  <g stroke="${pl}" stroke-width="2">${pleats}</g>
-  <path d="M44 122 H156 L154.5 131 H45.5 Z" fill="rgba(255,255,255,.2)"/>
-  <ellipse cx="100" cy="122" rx="58" ry="10" fill="${cake}"/>
-  <g class="frost">${fr}</g><g class="top">${toppings(top)}</g></svg>`;
-}
-function dripPath(x,y,w,h,seed){
-  const n=Math.max(4,Math.round(w/22)), s=w/n, L=[10,22,14,28,12,18,26,9,20,15];
-  let d=`M${x} ${y} H${x+w} V${y+10}`;
-  for(let i=n-1;i>=0;i--){ const cx=x+s*i+s/2, r=Math.min(5.5,s/4), len=y+10+L[(i+seed*3)%10]*(h/78);
-    d+=` Q${(cx+s/2-2).toFixed(1)} ${y+17} ${(cx+r).toFixed(1)} ${y+12} V${len.toFixed(1)} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(cx-r).toFixed(1)} ${len.toFixed(1)} V${y+12}`; }
-  return d+` Q${x+2} ${y+17} ${x} ${y+10} Z`;
-}
-let gid=0;
-function cakeSVG(o){
-  const {tiers=1,color='#fff',drip='none',topper='',decor='none',accent=PINK,small=false}=o;
-  const g='cg'+(gid++), W=[212,162,116], H=[80,68,58]; let y=280, out='', last;
-  for(let i=0;i<tiers;i++){ const w=W[i], h=H[i], x=160-w/2; y-=h; last={x,y,w,h};
-    out+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${color}"/><rect x="${x+w*.06}" y="${y+6}" width="${w*.1}" height="${h-12}" rx="5" fill="#fff" opacity=".22"/><rect x="${x+w*.8}" y="${y}" width="${w*.2}" height="${h}" rx="7" fill="#000" opacity=".06"/>`;
-    if(drip!=='none') out+=`<path d="${dripPath(x,y,w,h,i)}" fill="${drip}"/>`;
-    let pr=''; for(let px=x+6;px<=x+w-5;px+=9) pr+=`<circle cx="${px}" cy="${y+h-1}" r="3.6" fill="${accent}"/>`;
-    out+=pr;
-    if(decor==='pearls'){ for(let k=0;k<6;k++) out+=`<circle cx="${x+w*(.15+k*.14)}" cy="${y+h*(.45+((k%2)*.2))}" r="3" fill="#fff" stroke="rgba(0,0,0,.1)"/>`; }
-    if(decor==='bows'){ out+=`<g transform="translate(160 ${y+h*.55}) scale(${.55+i*.0})" fill="${accent}"><path d="M0 0 C-8 -12 -26 -12 -26 0 C-26 12 -8 12 0 0Z M0 0 C8 -12 26 -12 26 0 C26 12 8 12 0 0Z"/><circle r="5.5" fill="${INK}"/></g>`; }
+  // Gentle scroll reveal: only items below the fold get the lifted start state
+  var items=[].slice.call(document.querySelectorAll('.reveal'));
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.remove('pending'); io.unobserve(en.target);} });
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(el){
+      if(el.getBoundingClientRect().top>window.innerHeight){ el.classList.add('pending'); io.observe(el); }
+    });
   }
-  let topEl='';
-  if(topper.trim()){ const ty=last.y-(decor==='balls'?42:22);
-    topEl=`<g stroke="${INK}" stroke-width="2.5"><line x1="${160-34}" y1="${ty+6}" x2="${160-30}" y2="${last.y+10}"/><line x1="${160+34}" y1="${ty+6}" x2="${160+30}" y2="${last.y+10}"/></g><text x="160" y="${ty}" text-anchor="middle" font-family="'Grand Hotel',cursive" font-size="${topper.length>11?30:38}" fill="${INK}" stroke="#fff" stroke-width="5" paint-order="stroke">${esc(topper)}</text>`; }
-  let balls='';
-  if(decor==='balls'){ const {x,y:ty,w}=last;
-    balls=[[.18,-8,12],[.36,-14,17],[.62,-7,11],[.8,-13,15],[.5,-4,8]].map(([f,dy,r])=>`<circle cx="${x+w*f}" cy="${ty+dy}" r="${r}" fill="url(#${g})"/>`).join('')+
-      `<circle cx="${x+w*.12}" cy="${ty+last.h*.5}" r="9" fill="url(#${g})"/><circle cx="${x+w*.88}" cy="${ty+last.h*.42}" r="11" fill="url(#${g})"/>`; }
-  const vb = small? '20 0 280 300':'0 0 320 300';
-  return `<svg viewBox="${vb}" aria-hidden="true"><defs><radialGradient id="${g}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".25" stop-color="${accent}"/><stop offset="1" stop-color="${shadeOf(accent)}"/></radialGradient></defs>
-  <ellipse cx="160" cy="288" rx="132" ry="10" fill="rgba(0,0,0,.15)"/><rect x="34" y="278" width="252" height="9" rx="4.5" fill="${INK}"/>
-  ${topEl}${out}${balls}</svg>`;
-}
-function shadeOf(hex){ const n=parseInt(hex.slice(1),16); const f=v=>Math.round(v*.62).toString(16).padStart(2,'0'); return '#'+f(n>>16)+f((n>>8)&255)+f(n&255); }
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function treat(type){
-  if(type==='pops') return `<svg viewBox="0 0 200 220" aria-hidden="true">${[[62,96,-14,PINK],[138,96,14,INK],[100,74,0,'#fff']].map(([x,y,r,c])=>`<g transform="rotate(${r} ${x} 200)"><rect x="${x-3}" y="${y}" width="6" height="${200-y}" rx="3" fill="#f3ead9"/><circle cx="${x}" cy="${y}" r="32" fill="${c}" ${c==='#fff'?'stroke="rgba(0,0,0,.08)"':''}/><path d="M${x-28} ${y-6} q7 9 14 0 t14 0 t14 0 t14 0" stroke="${c===INK?PINK:c===PINK?INK:HOT}" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="${x-11}" cy="${y-13}" rx="8" ry="5" fill="#fff" opacity=".35"/></g>`).join('')}<g transform="translate(100 150)" fill="${HOT}"><path d="M0 0 C-7 -10 -22 -10 -22 0 C-22 10 -7 10 0 0Z M0 0 C7 -10 22 -10 22 0 C22 10 7 10 0 0Z"/><circle r="4.5" fill="${INK}"/></g></svg>`;
-  if(type==='berries') return `<svg viewBox="0 0 200 220" aria-hidden="true"><defs><clipPath id="bc${gid}"><rect x="0" y="118" width="200" height="120"/></clipPath></defs>${[[64,118,-16],[136,118,16],[100,104,0]].map(([x,y,r])=>`<g transform="rotate(${r} ${x} ${y})"><path d="M${x} ${y+62} C${x-46} ${y+30} ${x-40} ${y-26} ${x} ${y-24} C${x+40} ${y-26} ${x+46} ${y+30} ${x} ${y+62}Z" fill="#e0314f"/><path d="M${x-22} ${y-22} L${x-6} ${y-18} L${x} ${y-36} L${x+6} ${y-18} L${x+22} ${y-22} L${x+10} ${y-12} L${x-10} ${y-12}Z" fill="#4c9a4a"/><path d="M${x} ${y+62} C${x-46} ${y+30} ${x-44} ${y+8} ${x-42} ${y+4} Q${x} ${y+16} ${x+42} ${y+4} C${x+44} ${y+8} ${x+46} ${y+30} ${x} ${y+62}Z" fill="${INK}"/><path d="M${x-34} ${y+18} l14 10 l12 -10 l12 10 l12 -10 l12 10" stroke="${PINK}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`).join('')}</svg>`;
-  if(type==='cookies') return `<svg viewBox="0 0 200 220" aria-hidden="true">${[[70,120,-12,PINK],[130,112,10,'#fff']].map(([x,y,r,c])=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 46 C-60 6 -48 -48 0 -20 C48 -48 60 6 0 46Z" fill="#e8c48f"/><path d="M0 38 C-50 4 -40 -38 0 -13 C40 -38 50 4 0 38Z" fill="${c}" stroke="${c==='#fff'?PINK:'#fff'}" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/><g fill="${INK}"><path d="M0 0 C-5 -8 -16 -8 -16 0 C-16 8 -5 8 0 0Z M0 0 C5 -8 16 -8 16 0 C16 8 5 8 0 0Z"/><circle r="3.5"/></g></g>`).join('')}</svg>`;
-  if(type==='box') return `<svg viewBox="0 0 200 220" aria-hidden="true"><path d="M30 92 H170 L162 196 H38 Z" fill="${INK}"/><rect x="24" y="76" width="152" height="22" rx="4" fill="${PINK}"/><rect x="94" y="76" width="12" height="120" fill="${PINK}"/><g transform="translate(100 74)" fill="${HOT}"><path d="M0 0 C-12 -20 -40 -20 -40 0 C-40 18 -12 18 0 0Z M0 0 C12 -20 40 -20 40 0 C40 18 12 18 0 0Z"/><path d="M-4 3 L-18 30 L-8 26Z M4 3 L18 30 L8 26Z"/><circle r="8" fill="${INK}"/><circle r="4" fill="${PINK}"/></g><text x="100" y="160" text-anchor="middle" font-family="'Grand Hotel',cursive" font-size="28" fill="${PINK}">Sweet!</text></svg>`;
-  return '';
-}
 
-/* ---------------- data (prices are starting estimates: edit to match real pricing) ---------------- */
-const CAKES={vanilla:['Vanilla bean','#f3d9a4'],chocolate:['Chocolate','#5a3426'],redvelvet:['Red velvet','#9e2a35'],lemon:['Lemon','#f6e27a'],strawberry:['Strawberry','#f4a6b8']};
-const FROSTS={pink:['Pink buttercream','#f7b6c8','#e98fa9'],vanilla:['Vanilla bean','#fff6ee','#ead9c8'],ganache:['Chocolate ganache','#4a2a1f','#2f1a13'],creamcheese:['Cream cheese','#fbefe6','#e8d3c2'],midnight:['Midnight cocoa','#2a1e22','#120c0f']};
-const TOPS={sprinkles:['Rainbow sprinkles',0],oreo:['Oreo crumble',0],pearls:['Sugar pearls',0],strawberry:['Fresh strawberry',2],gold:['Gold flakes',4],none:['Simply frosted',0]};
-const LINERS={pink:['Pink',PINK],black:['Black',INK],white:['White','#fbf6f2']};
+  // Copy buttons
+  document.querySelectorAll('button.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-copy'), done=function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1600)};
+      try{ navigator.clipboard.writeText(t).then(done,function(){}); }catch(e){}
+    });
+  });
 
-const MENU=[
-  {id:'cc-oreo',cat:'cupcakes',name:'Cookies & Cream',desc:'Chocolate cake, whipped vanilla buttercream and a heavy shower of Oreo crumble.',price:30,unit:'dozen',tag:'Fan favorite',art:()=>cupcake({cake:CAKES.chocolate[1],frost:'#fff8f2',shade:'#e6d8cc',top:'oreo',liner:INK})},
-  {id:'cc-pinkvelvet',cat:'cupcakes',name:'Pink Velvet',desc:'Red velvet with a blush cream cheese swirl and rainbow sprinkles.',price:32,unit:'dozen',art:()=>cupcake({cake:CAKES.redvelvet[1],frost:'#f7b6c8',shade:'#e98fa9',top:'sprinkles',liner:PINK})},
-  {id:'cc-straw',cat:'cupcakes',name:'Strawberry Shortcake',desc:'Vanilla bean cake, strawberry buttercream and a fresh berry on top.',price:34,unit:'dozen',art:()=>cupcake({cake:CAKES.vanilla[1],frost:'#fbd0dc',shade:'#f0aabd',top:'strawberry',liner:'#fbf6f2'})},
-  {id:'cc-choc',cat:'cupcakes',name:'Midnight Chocolate',desc:'Double chocolate cake, dark cocoa frosting and a touch of edible gold.',price:34,unit:'dozen',tag:'Luxe',art:()=>cupcake({cake:CAKES.chocolate[1],frost:'#2a1e22',shade:INK,top:'gold',liner:PINK})},
-  {id:'cc-lemon',cat:'cupcakes',name:'Lemon Drop',desc:'Bright lemon cake, silky vanilla buttercream and sugar pearls.',price:30,unit:'dozen',art:()=>cupcake({cake:CAKES.lemon[1],frost:'#fff6ee',shade:'#ead9c8',top:'pearls',liner:INK})},
-  {id:'cake-baby',cat:'cakes',name:'“Oh Baby” Shower Cake',desc:'Smooth buttercream finish, a script topper and sweet sugar spheres in your shower colors.',price:85,unit:'cake',from:true,tag:'Showers',art:()=>cakeSVG({tiers:1,color:'#ffffff',topper:'Oh Baby',decor:'balls',accent:'#5b8fd6',small:true})},
-  {id:'cake-drip',cat:'cakes',name:'Chocolate Drip Birthday',desc:'Pink buttercream, a glossy chocolate drip and a name or age on top.',price:65,unit:'cake',from:true,art:()=>cakeSVG({tiers:1,color:'#f7b6c8',drip:'#3a2219',topper:'Happy 30',accent:INK,small:true})},
-  {id:'cake-tier',cat:'cakes',name:'Two-Tier Celebration',desc:'Two stacked tiers dressed in pearls and bows for weddings, milestones and big parties.',price:150,unit:'cake',from:true,art:()=>cakeSVG({tiers:2,color:INK,drip:PINK,decor:'bows',accent:PINK,small:true})},
-  {id:'t-pops',cat:'treats',name:'Cake Pops',desc:'Moist cake dipped in candy coating and drizzled, finished with a bow.',price:24,unit:'dozen',art:()=>treat('pops')},
-  {id:'t-berries',cat:'treats',name:'Chocolate-Dipped Strawberries',desc:'Big ripe berries dipped in rich chocolate with a pink drizzle.',price:30,unit:'dozen',tag:'Gift-ready',art:()=>treat('berries')},
-  {id:'t-cookies',cat:'treats',name:'Decorated Sugar Cookies',desc:'Soft vanilla sugar cookies with royal icing in your theme colors.',price:36,unit:'dozen',art:()=>treat('cookies')},
-  {id:'t-box',cat:'treats',name:'Sweet Treat Box',desc:'A mix of cupcakes, cake pops and dipped berries, boxed with a bow.',price:45,unit:'box',art:()=>treat('box')},
-];
-
-/* ---------------- marquee ---------------- */
-const words=['Cupcakes','Custom cakes','Cake pops','Chocolate-dipped strawberries','Sugar cookies','Treat boxes','Baby showers','Birthdays'];
-document.getElementById('marquee').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
-
-/* ---------------- menu ---------------- */
-const grid=document.getElementById('grid');
-function renderMenu(cat){
-  grid.innerHTML=MENU.filter(m=>cat==='all'||m.cat===cat).map((m,i)=>`
-  <article class="item" style="animation-delay:${i*45}ms">
-    <div class="well">${m.art()}${m.tag?`<span class="tag">${m.tag}</span>`:''}</div>
-    <div class="item-body"><h3>${m.name}</h3><p>${m.desc}</p>
-      <div class="item-foot"><span class="price">${m.from?'<small>from </small>':''}$${m.price}<small> / ${m.unit}</small></span>
-      <button class="add" data-id="${m.id}">Add to box</button></div></div>
-  </article>`).join('');
-}
-renderMenu('all');
-document.getElementById('tabs').addEventListener('click',e=>{
-  const b=e.target.closest('.tab'); if(!b) return;
-  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===b));
-  renderMenu(b.dataset.cat);
-});
-grid.addEventListener('click',e=>{
-  const b=e.target.closest('.add'); if(!b) return;
-  const m=MENU.find(x=>x.id===b.dataset.id);
-  addToBox({key:m.id,name:m.name,detail:`${m.from?'Starting at ':''}$${m.price} per ${m.unit}`,price:m.price,qty:1,unit:m.unit,art:{kind:'menu',id:m.id}});
-});
-const fine=matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches;
-if(fine){
-  grid.addEventListener('mousemove',e=>{const c=e.target.closest('.item'); if(!c) return; const r=c.getBoundingClientRect();
-    c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*8+'deg'); c.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*8+'deg');});
-  grid.addEventListener('mouseout',e=>{const c=e.target.closest('.item'); if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');}});
-}
-
-/* ---------------- builders ---------------- */
-function chipGroup(title,key,opts,state,swatch){
-  return `<div class="ctrl"><h3><span>${title}</span><b data-show="${key}"></b></h3><div class="chips" role="group" aria-label="${title}">${
-    Object.entries(opts).map(([k,v])=>`<button class="chip" data-k="${key}" data-v="${k}" aria-pressed="${state[key]===k}">${swatch?`<span class="sw" style="background:${swatch(k,v)}"></span>`:''}${v[0]}${key==='top'&&v[1]?` <small>+$${v[1]}</small>`:''}</button>`).join('')}</div></div>`;
-}
-// cupcake studio
-const cc={cake:'redvelvet',frost:'pink',top:'sprinkles',liner:'pink',qty:12};
-const QTY={6:['Half dozen'],12:['Dozen'],24:['Two dozen']};
-const ccC=document.getElementById('ccControls');
-ccC.innerHTML=chipGroup('Cake','cake',CAKES,cc,(k,v)=>v[1])+chipGroup('Frosting','frost',FROSTS,cc,(k,v)=>v[1])+chipGroup('Finishing touch','top',TOPS,cc)+chipGroup('Wrapper','liner',LINERS,cc,(k,v)=>v[1])+chipGroup('How many','qty',QTY,{qty:String(cc.qty)})+
-  `<div class="summary"><div class="total" id="ccTotal"></div><button class="btn btn-pink" id="ccAdd">Add to box</button></div>`;
-function ccName(){ const special={'redvelvet|pink':'Pink Velvet','chocolate|vanilla|oreo':'Cookies & Cream','chocolate|midnight':'Midnight Chocolate','lemon|vanilla':'Lemon Drop','vanilla|pink|strawberry':'Strawberry Shortcake'};
-  for(const [k,v] of Object.entries(special)){ const p=k.split('|'); if(p[0]===cc.cake&&p[1]===cc.frost&&(!p[2]||p[2]===cc.top)) return v; }
-  return `${CAKES[cc.cake][0]} Dream`; }
-function ccPrice(){ return (30+TOPS[cc.top][1])*cc.qty/12; }
-function renderCC(animate){
-  const f=FROSTS[cc.frost];
-  document.getElementById('ccSvg').innerHTML=cupcake({cake:CAKES[cc.cake][1],frost:f[1],shade:f[2],top:cc.top,liner:LINERS[cc.liner][1]});
-  if(animate){ const el=document.querySelector('#ccSvg .'+animate); if(el) el.classList.add('pop'); }
-  document.getElementById('ccName').textContent=ccName();
-  document.getElementById('ccTotal').innerHTML=`<small>${QTY[cc.qty][0]} · estimate</small>$${ccPrice().toFixed(0)}`;
-  ccC.querySelector('[data-show="cake"]').textContent=CAKES[cc.cake][0];
-  ccC.querySelector('[data-show="frost"]').textContent=f[0];
-  ccC.querySelector('[data-show="top"]').textContent=TOPS[cc.top][0];
-  ccC.querySelector('[data-show="liner"]').textContent=LINERS[cc.liner][0];
-  ccC.querySelector('[data-show="qty"]').textContent=cc.qty+' cupcakes';
-}
-ccC.addEventListener('click',e=>{
-  const b=e.target.closest('.chip'); if(!b) return; const k=b.dataset.k;
-  cc[k]= k==='qty'?+b.dataset.v:b.dataset.v;
-  b.parentElement.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
-  renderCC(k==='frost'||k==='cake'?'frost':k==='top'?'top':null);
-});
-document.getElementById('ccAdd').addEventListener('click',()=>{
-  const key=`cc|${cc.cake}|${cc.frost}|${cc.top}|${cc.liner}|${cc.qty}`;
-  addToBox({key,name:`${ccName()} Cupcakes`,detail:`${QTY[cc.qty][0]}: ${CAKES[cc.cake][0]} cake, ${FROSTS[cc.frost][0].toLowerCase()}, ${TOPS[cc.top][0].toLowerCase()}, ${LINERS[cc.liner][0].toLowerCase()} wrapper`,price:ccPrice(),qty:1,unit:QTY[cc.qty][0].toLowerCase(),art:{kind:'cc',o:{...cc}}});
-});
-renderCC();
-
-// cake designer
-const CK_TIERS={1:['One tier',65],2:['Two tiers',150],3:['Three tiers',240]};
-const CK_COLORS={white:['Classic white','#ffffff'],blush:['Blush','#f7c3d1'],black:['Black','#1d1418'],blue:['Baby blue','#bcd8f2'],lavender:['Lavender','#d9c8f0']};
-const CK_DRIP={none:['No drip'],chocolate:['Chocolate','#3a2219'],pink:['Pink','#f58fa8'],white:['White','#fff6ee'],gold:['Gold','#d9b25c']};
-const CK_DECOR={balls:['Sugar spheres'],pearls:['Pearls'],bows:['Bows'],none:['Keep it clean']};
-const CK_ACCENT={pink:['Pink',PINK],blue:['Blue','#5b8fd6'],black:['Black',INK],gold:['Gold','#d9b25c'],lilac:['Lilac','#a58ad6']};
-const ck={tiers:'1',color:'white',drip:'none',decor:'balls',accent:'blue',topper:'Oh Baby'};
-const ckC=document.getElementById('cakeControls');
-ckC.innerHTML=`<div class="ctrl"><h3><span>Topper</span><b>script lettering</b></h3><label class="field"><input id="topper" maxlength="16" value="Oh Baby" aria-label="Cake topper text"><span id="tcount">7/16</span></label></div>`+
-  chipGroup('Tiers','tiers',CK_TIERS,ck)+chipGroup('Cake color','color',CK_COLORS,ck,(k,v)=>v[1])+chipGroup('Drip','drip',CK_DRIP,ck,(k,v)=>v[1]||'repeating-linear-gradient(45deg,#fff 0 4px,#eee 4px 8px)')+chipGroup('Decoration','decor',CK_DECOR,ck)+chipGroup('Accent color','accent',CK_ACCENT,ck,(k,v)=>v[1])+
-  `<div class="summary"><div class="total" id="ckTotal"></div><button class="btn btn-ink" id="ckAdd">Add cake request</button></div>`;
-function ckPrice(){ return CK_TIERS[ck.tiers][1]+(ck.topper.trim()?10:0)+(ck.decor==='balls'?10:ck.decor==='none'?0:5); }
-function ckOpts(){ return {tiers:+ck.tiers,color:CK_COLORS[ck.color][1],drip:ck.drip==='none'?'none':CK_DRIP[ck.drip][1],topper:ck.topper,decor:ck.decor,accent:CK_ACCENT[ck.accent][1]}; }
-function renderCK(){
-  document.getElementById('cakeSvg').innerHTML=cakeSVG(ckOpts());
-  document.getElementById('ckTotal').innerHTML=`<small>Starting estimate</small>$${ckPrice()}`;
-  for(const [k,o] of [['tiers',CK_TIERS],['color',CK_COLORS],['drip',CK_DRIP],['decor',CK_DECOR],['accent',CK_ACCENT]]) ckC.querySelector(`[data-show="${k}"]`).textContent=o[ck[k]][0];
-}
-ckC.addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; ck[b.dataset.k]=b.dataset.v; b.parentElement.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b)); renderCK(); });
-const tIn=document.getElementById('topper');
-tIn.addEventListener('input',()=>{ ck.topper=tIn.value; document.getElementById('tcount').textContent=`${tIn.value.length}/16`; renderCK(); });
-document.getElementById('ckAdd').addEventListener('click',()=>{
-  const key='ck|'+JSON.stringify(ck);
-  addToBox({key,name:`Custom ${['one','two','three'][ck.tiers-1]}-tier cake`,detail:`${CK_COLORS[ck.color][0]}, ${CK_DRIP[ck.drip][0].toLowerCase()} drip, ${CK_DECOR[ck.decor][0].toLowerCase()} in ${CK_ACCENT[ck.accent][0].toLowerCase()}${ck.topper.trim()?`, topper “${ck.topper.trim()}”`:''}`,price:ckPrice(),qty:1,unit:'cake',from:true,art:{kind:'ck',o:ckOpts()}});
-});
-renderCK();
-
-/* ---------------- box ---------------- */
-let box=[]; try{ box=JSON.parse(localStorage.getItem('sm-box')||'[]'); if(!Array.isArray(box)) box=[]; }catch(e){ box=[]; }
-const form={name:'',date:'',notes:''}; try{ Object.assign(form,JSON.parse(localStorage.getItem('sm-form')||'{}')); }catch(e){}
-function save(){ try{ localStorage.setItem('sm-box',JSON.stringify(box)); localStorage.setItem('sm-form',JSON.stringify(form)); }catch(e){} }
-function thumb(a){ try{ if(a.kind==='menu') return MENU.find(m=>m.id===a.id).art(); if(a.kind==='cc'){const o=a.o,f=FROSTS[o.frost]; return cupcake({cake:CAKES[o.cake][1],frost:f[1],shade:f[2],top:o.top,liner:LINERS[o.liner][1]});} if(a.kind==='ck') return cakeSVG({...a.o,small:true}); }catch(e){} return treat('box'); }
-const total=()=>box.reduce((s,b)=>s+b.price*b.qty,0);
-const bodyEl=document.getElementById('boxBody'), footEl=document.getElementById('boxFoot');
-function orderText(){
-  const lines=box.map(b=>`• ${b.qty} × ${b.name}${b.detail?` (${b.detail})`:''}: ${b.from?'from ':''}$${(b.price*b.qty).toFixed(0)}`);
-  return `Hi Sugar Mamas! I'd like to place an order:\n${lines.join('\n')}\nEstimated total: $${total().toFixed(0)}\nName: ${form.name||'-'}\nDate needed: ${form.date||'-'}${form.notes?`\nNotes: ${form.notes}`:''}`;
-}
-function renderBox(){
-  const n=box.reduce((s,b)=>s+b.qty,0);
-  document.getElementById('boxCount').textContent=n;
-  if(!box.length){
-    bodyEl.innerHTML=`<div class="empty">${treat('box')}<p><b style="color:var(--ink)">Your box is empty.</b><br>Add treats from the menu or build your own dozen.</p><a class="btn btn-ink" href="#menu" data-close>Browse the menu</a></div>`;
-    footEl.innerHTML=''; return;
-  }
-  bodyEl.innerHTML=box.map((b,i)=>`<div class="line"><div class="th">${thumb(b.art)}</div><div><b>${esc(b.name)}</b><small>${esc(b.detail||'')}</small></div><div class="qty"><button data-q="-1" data-i="${i}" aria-label="One less">−</button><span>${b.qty}</span><button data-q="1" data-i="${i}" aria-label="One more">+</button></div></div>`).join('')+
-  `<div class="form"><label for="fName">Your name</label><input id="fName" value="${esc(form.name)}" autocomplete="name">
-   <label for="fDate">Date you need it</label><input id="fDate" type="date" value="${esc(form.date)}">
-   <label for="fNotes">Notes, colors, allergies</label><textarea id="fNotes">${esc(form.notes)}</textarea>
-   <label for="fMsg">Your order message</label><textarea id="fMsg" class="msg" readonly></textarea></div>`;
-  footEl.innerHTML=`<div class="est"><span>Estimated total</span><b>$${total().toFixed(0)}</b></div>
-    <p class="note">Prices are estimates. We confirm the final price, date and pickup when you message us.</p>
-    <button class="btn btn-ink" id="copyOrder" style="justify-content:center">Copy order</button>
-    <a class="btn btn-pink" href="${IG_DM}" target="_blank" rel="noopener" style="justify-content:center">Open Instagram DM</a>`;
-  document.getElementById('fMsg').value=orderText();
-}
-function addToBox(item){
-  const ex=box.find(b=>b.key===item.key); if(ex) ex.qty+=item.qty; else box.push(item);
-  save(); renderBox();
-  const bb=document.getElementById('openBox'); bb.classList.remove('bump'); void bb.offsetWidth; bb.classList.add('bump');
-  toast(`${item.name} added to your box`);
-}
-bodyEl.addEventListener('click',e=>{
-  const q=e.target.closest('[data-q]'); if(q){ const b=box[+q.dataset.i]; b.qty+=+q.dataset.q; if(b.qty<=0) box.splice(+q.dataset.i,1); save(); renderBox(); return; }
-  if(e.target.closest('[data-close]')) closeBox();
-});
-bodyEl.addEventListener('input',e=>{
-  const id=e.target.id; if(id==='fName') form.name=e.target.value; else if(id==='fDate') form.date=e.target.value; else if(id==='fNotes') form.notes=e.target.value; else return;
-  save(); const m=document.getElementById('fMsg'); if(m) m.value=orderText();
-});
-footEl.addEventListener('click',e=>{
-  if(!e.target.closest('#copyOrder')) return;
-  const txt=orderText(), m=document.getElementById('fMsg');
-  const fallback=()=>{ m.focus(); m.select(); toast('Order selected. Press Ctrl+C or Cmd+C to copy'); };
-  try{ navigator.clipboard.writeText(txt).then(()=>toast('Order copied. Paste it into your DM'),fallback); }catch(err){ fallback(); }
-});
-const drawer=document.getElementById('drawer'), scrim=document.getElementById('scrim');
-function openBox(){ drawer.classList.add('open'); scrim.classList.add('open'); drawer.setAttribute('aria-hidden','false'); setTimeout(()=>document.getElementById('closeBox').focus(),200); }
-function closeBox(){ drawer.classList.remove('open'); scrim.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); }
-document.getElementById('openBox').onclick=openBox; document.getElementById('closeBox').onclick=closeBox; scrim.onclick=closeBox;
-addEventListener('keydown',e=>{ if(e.key==='Escape') closeBox(); });
-let tt; function toast(t){ const el=document.getElementById('toast'); document.getElementById('toastText').textContent=t; el.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),2400); }
-renderBox();
-document.getElementById('yr').textContent=new Date().getFullYear();
-
-/* ---------------- hero sprinkles ---------------- */
-const cv=document.getElementById('sprinkles'), ctx=cv.getContext('2d'), hero=document.querySelector('.hero');
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let W=0,H=0,dpr=1,parts=[],mouse={x:-999,y:-999};
-const COLS=[PINK,PINK,HOT,'#ffffff',BLUSH,'#f6d26b'];
-function size(){ dpr=Math.min(2,devicePixelRatio||1); W=hero.clientWidth; H=hero.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-  const n=Math.round(Math.min(90,W*H/9000)); parts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:0,vy:.25+Math.random()*.6,a:Math.random()*6.28,va:(Math.random()-.5)*.04,c:COLS[Math.random()*COLS.length|0],l:7+Math.random()*7,o:.35+Math.random()*.55})); draw(); }
-function draw(){ ctx.clearRect(0,0,W,H); for(const p of parts){ ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.globalAlpha=p.o; ctx.fillStyle=p.c; ctx.beginPath(); ctx.roundRect?ctx.roundRect(-p.l/2,-1.6,p.l,3.2,1.6):ctx.rect(-p.l/2,-1.6,p.l,3.2); ctx.fill(); ctx.restore(); } }
-function step(){ for(const p of parts){ const dx=p.x-mouse.x, dy=p.y-mouse.y, d2=dx*dx+dy*dy; if(d2<12000){ const f=(12000-d2)/12000*.9; const d=Math.sqrt(d2)||1; p.vx+=dx/d*f; p.y+=dy/d*f; }
-  p.vx*=.94; p.x+=p.vx; p.y+=p.vy; p.a+=p.va+p.vx*.02; if(p.y>H+10){p.y=-10;p.x=Math.random()*W;} if(p.x<-10)p.x=W+10; if(p.x>W+10)p.x=-10; }
-  draw(); if(!reduce) requestAnimationFrame(step); }
-hero.addEventListener('pointermove',e=>{ const r=hero.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top;
-  const b=document.querySelector('#badge .logo'); if(b&&fine){ const bx=(e.clientX/innerWidth-.5)*10, by=(e.clientY/innerHeight-.5)*10; b.style.transform=`rotate(${bx*.6}deg) translate(${bx}px,${by}px)`; } });
-hero.addEventListener('pointerleave',()=>{ mouse.x=mouse.y=-999; });
-addEventListener('resize',size); size(); if(!reduce) requestAnimationFrame(step);
+  // Contact form: opens the visitor's email app with the request filled in
+  var form=document.getElementById('contactForm'), msg=document.getElementById('formMsg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=form.elements, name=f['name'].value.trim(), email=f['email'].value.trim();
+    if(!name||!email||email.indexOf('@')<1){
+      msg.style.color='#c0392b'; msg.textContent='Please add your name and a valid email so we can reach you.'; msg.hidden=false; return;
+    }
+    var body='Name: '+name+'\nPhone: '+f['phone'].value+'\nEmail: '+email+'\nHelp with: '+f['topic'].value+'\n\n'+f['message'].value;
+    var href='mailto:info@taxeshomeproperties.com?subject='+encodeURIComponent('Free consultation request: '+f['topic'].value)+'&body='+encodeURIComponent(body);
+    msg.style.color=''; msg.textContent='Your email app should open with your request ready to send. If it does not, email info@taxeshomeproperties.com or call (845) 891-5115.'; msg.hidden=false;
+    window.location.href=href;
+  });
 })();
 </script>
 </body>
